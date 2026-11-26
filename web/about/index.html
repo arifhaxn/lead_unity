@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Developers: LeadUnity</title>
+  <meta name="description" content="LeadUnity was built by Arif Hasan, Shoumo Shahriar Araf and Omio Mahim, 61st Batch, Department of CSE, Leading University, supervised by Md. Ebrahim Hossain.">
+  <link rel="canonical" href="https://leadunity.vercel.app/about/">
+
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="LeadUnity">
+  <meta property="og:url" content="https://leadunity.vercel.app/about/">
+  <meta property="og:title" content="Developers: LeadUnity">
+  <meta property="og:description" content="The team behind LeadUnity, the academic portal for thesis and project proposals.">
+  <meta property="og:image" content="https://leadunity.vercel.app/og-card.png">
+
+  <meta name="theme-color" content="#10B981" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)">
+
+  <!-- Machine-readable credits. This is the page the app itself cannot provide:
+       the Flutter UI paints to a <canvas>, so none of its About screen is
+       readable by a crawler. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "url": "https://leadunity.vercel.app/about/",
+    "name": "Developers: LeadUnity",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "LeadUnity",
+      "url": "https://leadunity.vercel.app/"
+    },
+    "about": {
+      "@type": "WebApplication",
+      "name": "LeadUnity",
+      "url": "https://leadunity.vercel.app/",
+      "applicationCategory": "EducationalApplication",
+      "author": [
+        {
+          "@type": "Person",
+          "name": "Arif Hasan",
+          "jobTitle": "Lead Flutter Developer",
+          "affiliation": { "@type": "CollegeOrUniversity", "name": "Leading University" },
+          "sameAs": [
+            "https://github.com/arifhaxn",
+            "https://www.linkedin.com/in/arif-hasan-672249358"
+          ]
+        },
+        {
+          "@type": "Person",
+          "name": "Shoumo Shahriar Araf",
+          "jobTitle": "Full Stack Developer",
+          "affiliation": { "@type": "CollegeOrUniversity", "name": "Leading University" },
+          "sameAs": [
+            "https://github.com/shahriaraf",
+            "https://www.linkedin.com/in/shoumo-shahriar-araf"
+          ]
+        },
+        {
+          "@type": "Person",
+          "name": "Omio Mahim",
+          "jobTitle": "Frontend & AI Integrator",
+          "affiliation": { "@type": "CollegeOrUniversity", "name": "Leading University" },
+          "sameAs": [
+            "https://github.com/Omio-Mahim",
+            "https://www.linkedin.com/in/omio-mahim-79a2302a8"
+          ]
+        }
+      ],
+      "contributor": {
+        "@type": "Person",
+        "name": "Md. Ebrahim Hossain",
+        "jobTitle": "Associate Professor",
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "Leading University" }
+      }
+    }
+  }
+  </script>
+
+  <style>
+    /* Colours track AppTheme so this page reads as part of the product:
+         light  AppColors.surfaceAlt   #ECFDF5
+         dark   AppColors.nightSurface #0F172A */
+    :root {
+      --bg: #ECFDF5;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --line: #CBD5E1;
+      --brand: #10B981;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0F172A;
+        --card: #1E293B;
+        --text: #F1F5F9;
+        --muted: #CBD5E1;
+        --line: #334155;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 48px 24px 72px;
+      background: var(--bg); color: var(--text);
+      font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 44px; }
+    header img { height: 96px; width: auto; }
+    h1 { margin: 18px 0 6px; font-size: 30px; letter-spacing: -0.02em; }
+    header p { margin: 0; color: var(--muted); }
+    h2 {
+      font-size: 13px; text-transform: uppercase; letter-spacing: .09em;
+      color: var(--muted); margin: 40px 0 14px; font-weight: 700;
+    }
+    .person {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 14px; padding: 18px 20px; margin-bottom: 12px;
+    }
+    .person h3 { margin: 0 0 2px; font-size: 18px; }
+    .role { color: var(--brand); font-weight: 600; font-size: 14px; }
+    .meta { color: var(--muted); font-size: 14px; margin: 2px 0 10px; }
+    .links a {
+      color: var(--muted); text-decoration: none; font-size: 13px;
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: 3px 11px; margin-right: 6px; display: inline-block;
+    }
+    .links a:hover { color: var(--brand); border-color: var(--brand); }
+    .back {
+      display: inline-block; margin-top: 36px; padding: 11px 22px;
+      background: var(--brand); color: #fff; text-decoration: none;
+      border-radius: 999px; font-weight: 600;
+    }
+    footer { margin-top: 44px; color: var(--muted); font-size: 13px; text-align: center; }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="/logo-mark.png" alt="LeadUnity logo">
+      <h1>Developers</h1>
+      <p>The team behind LeadUnity, the academic portal for thesis and project proposals.</p>
+    </header>
+
+    <h2>Development Team</h2>
+
+    <div class="person">
+      <h3>Arif Hasan</h3>
+      <div class="role">Lead Flutter Developer</div>
+      <div class="meta">61st Batch · Dept. of CSE · Leading University</div>
+      <div class="links">
+        <a href="https://github.com/arifhaxn" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/arif-hasan-672249358" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="person">
+      <h3>Shoumo Shahriar Araf</h3>
+      <div class="role">Full Stack Developer</div>
+      <div class="meta">61st Batch · Dept. of CSE · Leading University</div>
+      <div class="links">
+        <a href="https://github.com/shahriaraf" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/shoumo-shahriar-araf" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+
+    <div class="person">
+      <h3>Omio Mahim</h3>
+      <div class="role">Frontend &amp; AI Integrator</div>
+      <div class="meta">61st Batch · Dept. of CSE · Leading University</div>
+      <div class="links">
+        <a href="https://github.com/Omio-Mahim" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/omio-mahim-79a2302a8" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+
+    <h2>Supervisor</h2>
+
+    <div class="person">
+      <h3>Md. Ebrahim Hossain</h3>
+      <div class="role">Associate Professor</div>
+      <div class="meta">Dept. of Computer Science and Engineering · Leading University</div>
+    </div>
+
+    <h2>About the Project</h2>
+    <p style="color:var(--muted)">
+      LeadUnity is an academic portal for final-year thesis and project proposals.
+      Students form teams and submit proposals, supervisors review and mark them,
+      and the department tracks every approval in one place. It is built with
+      Flutter and runs on the web and Android from a single codebase.
+    </p>
+
+    <div style="text-align:center">
+      <a class="back" href="/">Open LeadUnity</a>
+    </div>
+
+    <footer>
+      <a href="https://github.com/arifhaxn/lead_unity" rel="noopener">Source on GitHub</a>
+    </footer>
+  </div>
+</body>
+</html>
