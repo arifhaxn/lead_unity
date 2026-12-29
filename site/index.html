@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- Hundreds of students launch the app from a home-screen icon that still
+     points at "/". Standalone launches skip this page entirely, so every
+     existing install keeps behaving exactly as before. Runs before paint. -->
+<script>
+  (function () {
+    try {
+      var standalone = (window.matchMedia
+          && window.matchMedia('(display-mode: standalone)').matches)
+          || window.navigator.standalone === true;
+      if (standalone) { location.replace('/app/'); }
+    } catch (e) { /* never block the page on this */ }
+  })();
+</script>
+
+<title>LeadUnity: Thesis &amp; Project Proposal Portal</title>
+<meta name="description" content="LeadUnity is the academic portal for thesis and project proposals. Form your team, submit proposals, get matched with a supervisor, and track every approval in one place.">
+<link rel="canonical" href="https://leadunity.vercel.app/">
+
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LeadUnity">
+<meta property="og:url" content="https://leadunity.vercel.app/">
+<meta property="og:title" content="LeadUnity: Thesis &amp; Project Proposal Portal">
+<meta property="og:description" content="Form your team, submit thesis and project proposals, get matched with a supervisor, and track every approval in one place.">
+<meta property="og:image" content="https://leadunity.vercel.app/og-card.png">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://leadunity.vercel.app/og-card.png">
+<meta name="theme-color" content="#0C1D15">
+
+<!-- Plus Jakarta Sans for display, Inter for reading. Archivo is fetched at a
+     single point (expanded, 900) because only the finale uses it. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500..800&family=Inter:opsz,wght@14..32,400..700&family=Archivo:wdth,wght@125,900&display=swap">
+
+<link rel="preload" as="image" href="/img/logo-green.webp" fetchpriority="high">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "LeadUnity",
+  "alternateName": ["LeadUnity Portal", "leadunity.vercel.app"],
+  "url": "https://leadunity.vercel.app/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "LeadUnity",
+  "url": "https://leadunity.vercel.app/",
+  "description": "Academic portal for thesis and project proposals: team formation, supervisor matching, approval tracking and marking.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web, Android",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "image": "https://leadunity.vercel.app/og-card.png",
+  "author": [
+    { "@type": "Person", "name": "Arif Hasan", "jobTitle": "Full-Stack Developer (Frontend)",
+      "sameAs": ["https://www.facebook.com/arifhaxnn", "https://www.linkedin.com/in/arif-hasan-672249358", "https://github.com/arifhaxn"] },
+    { "@type": "Person", "name": "Shoumo Shahriar Araf", "jobTitle": "Full-Stack Developer (Backend)",
+      "sameAs": ["https://www.facebook.com/shahriar.araf.3", "https://www.linkedin.com/in/shoumo-shahriar-araf", "https://github.com/shahriaraf"] },
+    { "@type": "Person", "name": "Omio Mahim", "jobTitle": "Frontend & AI Integrator",
+      "sameAs": ["https://www.facebook.com/omio.mahim.044", "https://www.linkedin.com/in/omio-mahim-79a2302a8", "https://github.com/Omio-Mahim"] }
+  ],
+  "contributor": { "@type": "Person", "name": "Md. Ebrahim Hossain", "jobTitle": "Associate Professor" }
+}
+</script>
+
+<style>
+/* ════════════════════════════════════════════════════════════════════════
+   LeadUnity
+   Palette sampled from the logo itself: green #18B840 · mauve #A07068 ·
+   red #E81820. Neutrals are tinted toward the logo green; the cream is the
+   tone the portraits are duotoned to, so photos and page share one light.
+   Every text pair below was measured. Red is decoration or large type only.
+   ════════════════════════════════════════════════════════════════════════ */
+:root {
+  --ink:        oklch(0.213 0.028 162.3);  /* #0C1D15 */
+  --ink-2:      oklch(0.259 0.035 160.8);  /* #13291E */
+  --ink-line:   oklch(0.34 0.03 160);
+  --paper:      oklch(0.947 0.032 89.1);   /* #F6EDD6 */
+  --paper-2:    oklch(0.912 0.041 88.2);   /* #EDE1C4 */
+  --paper-line: oklch(0.84 0.035 88);
+
+  --on-ink:        oklch(0.944 0.028 88.8);  /* 14.84:1 */
+  --on-ink-muted:  oklch(0.807 0.025 135.7); /*  9.66:1 */
+  --on-paper:      oklch(0.213 0.028 162.3); /* 14.98:1 */
+  --on-paper-muted:oklch(0.452 0.025 151.6); /*  6.25:1 */
+
+  --green:      oklch(0.683 0.202 146.0);  /* logo, 6.63:1 on ink */
+  --green-deep: oklch(0.507 0.146 146.7);  /* 4.69:1 on paper */
+  --mauve:      oklch(0.592 0.063 29.6);
+  --mauve-deep: oklch(0.480 0.062 29.2);   /* 5.78:1 on paper */
+  --red:        oklch(0.592 0.232 27.2);
+  --red-deep:   oklch(0.490 0.189 26.8);   /* 5.94:1 on paper */
+
+  --ease-expo:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+  --gutter: clamp(20px, 5vw, 56px);
+  --maxw: 1240px;
+  --display: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --text: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-family: var(--text);
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+p { margin: 0; }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 800; }
+:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+::selection { background: var(--green); color: var(--ink); }
+
+/* Film grain: kills the flat, rendered-by-software look. Static on purpose. */
+.grain {
+  position: fixed; inset: 0; z-index: 200; pointer-events: none;
+  opacity: .055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
+.skip {
+  position: absolute; left: 16px; top: -80px; z-index: 300;
+  background: var(--green); color: var(--ink); padding: 12px 18px;
+  border-radius: 0 0 12px 12px; font-weight: 700; text-decoration: none;
+  transition: top .2s var(--ease-quart);
+}
+.skip:focus { top: 0; }
+
+/* Small caps label: plain Inter, tracked, no width distortion. */
+.label {
+  font-family: var(--text);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────── */
+.btn {
+  --bg: var(--green); --fg: var(--ink);
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 26px;
+  border-radius: 999px; border: 0;
+  background: var(--bg); color: var(--fg);
+  font-family: var(--display); font-weight: 700; font-size: 15.5px; letter-spacing: -.005em;
+  text-decoration: none; cursor: pointer;
+  transition: transform .5s var(--ease-expo);
+}
+/* A wash that sweeps across on hover; transform-only, no layout cost. */
+.btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--wash, oklch(0.78 0.19 146));
+  transform: translateX(-101%);
+  transition: transform .55s var(--ease-expo);
+}
+.btn:hover::before { transform: translateX(0); }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+.btn svg { width: 19px; height: 19px; flex: none; transition: transform .5s var(--ease-expo); }
+.btn:hover svg.arrow { transform: translateX(4px); }
+
+.btn-line {
+  --bg: transparent; --fg: var(--on-ink); --wash: oklch(0.97 0.02 92 / .1);
+  box-shadow: inset 0 0 0 1.5px oklch(0.944 0.028 88.8 / .35);
+}
+.btn-ink   { --bg: var(--ink); --fg: var(--on-ink); --wash: var(--ink-2); }
+.btn-deep  { --bg: var(--green-deep); --fg: var(--paper); --wash: oklch(0.44 0.13 146.7); }
+
+/* ── Header ───────────────────────────────────────────────────────────── */
+.top {
+  position: fixed; inset: 0 0 auto 0; z-index: 100;
+  transition: background-color .4s var(--ease-quart), border-color .4s var(--ease-quart);
+  border-bottom: 1px solid transparent;
+}
+.top.solid { background: var(--ink); border-bottom-color: var(--ink-line); }
+.nav { display: flex; align-items: center; gap: 28px; height: 72px; }
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none;
+  font-family: var(--display); font-weight: 800; font-size: 19px; letter-spacing: -.02em;
+}
+.brand img { height: 28px; width: auto; }
+.nav-links { display: none; gap: 30px; margin: 0; padding: 0; list-style: none; }
+.nav-links a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  text-decoration: none; color: var(--on-ink-muted); font-size: 15px; font-weight: 500;
+  transition: color .25s var(--ease-quart);
+}
+.nav-links a:hover { color: var(--on-ink); }
+.nav .btn { margin-left: auto; min-height: 44px; padding: 0 20px; font-size: 14.5px; }
+@media (min-width: 900px) { .nav-links { display: flex; } }
+
+/* ── Hero ─────────────────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: grid; align-items: center;
+  padding: 96px 0 56px;
+  overflow: clip;
+}
+/* A single soft light behind the logo, so it reads as lit, not pasted. */
+.hero::before {
+  content: ""; position: absolute; z-index: 0;
+  width: min(1100px, 130vw); aspect-ratio: 1;
+  right: -24%; top: 50%; transform: translateY(-50%);
+  background: radial-gradient(closest-side, oklch(0.683 0.202 146 / .22), oklch(0.683 0.202 146 / .06) 55%, transparent 72%);
+  pointer-events: none;
+}
+.hero-grid {
+  position: relative; z-index: 1;
+  display: grid; gap: 40px; align-items: center;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 960px) {
+  .hero-grid { grid-template-columns: 1.2fr .8fr; gap: 56px; }
+}
+
+.hero .label { color: var(--green); display: inline-flex; align-items: center; gap: 12px; }
+.hero .label::before { content: ""; width: 28px; height: 1.5px; background: currentColor; }
+
+.headline {
+  margin: 0 0 26px;
+  font-size: clamp(38px, min(6vw, 9.5svh), 80px);
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+.headline .line { display: block; overflow: clip; padding-bottom: .08em; }
+.headline .line > span { display: inline-block; }
+.headline .line:nth-child(2) { color: var(--green); }
+
+.lede { max-width: 48ch; font-size: clamp(17px, 1.45vw, 19px); color: var(--on-ink-muted); }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+
+/* The logo stage.
+   Each piece animates in on its own, but once assembled the pieces never move
+   relative to each other again: the pointer only tilts the whole logo, which
+   rides on .tilt. Tilting the group can't misalign the parts. */
+.stage {
+  position: relative;
+  /* Bounded by height as well as width: laptop screens are short, and a
+     width-only size ran the logo (and the buttons) off the bottom. */
+  width: min(100%, 360px, calc((100svh - 220px) * 771 / 900));
+  aspect-ratio: 771 / 900;
+  margin: 0 auto;
+  order: -1;
+  max-width: 62vw;
+  perspective: 1100px;
+}
+/* Single-column widths: the logo sits above the headline, so it has to stay
+   modest or it pushes the primary button off the first screen. */
+@media (max-width: 959px) {
+  .stage { max-width: min(40vw, 300px); margin: 0; }
+}
+@media (max-width: 599px) {
+  .hero { padding-top: 86px; padding-bottom: 48px; }
+  .hero-grid { gap: 22px; }
+  .stage { max-width: 38vw; margin: 0; }
+  .headline { margin: 16px 0 18px; }
+  .lede { font-size: 16px; }
+  .hero-cta { margin-top: 24px; }
+  .hero-cta .btn { flex: 1 1 auto; }
+}
+@media (min-width: 960px) { .stage { order: 0; max-width: none; } }
+
+.tilt { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+.float { position: absolute; inset: 0; animation: float 7s var(--ease-quart) 2.2s infinite alternate; }
+.piece {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  animation: assemble 1.25s var(--ease-expo) both;
+}
+.p-green   { --from: translate3d(-30%, 14%, 0) rotate(-9deg); animation-delay: .15s; }
+.p-mauve   { --from: translate3d(22%, -26%, 0) rotate(8deg);  animation-delay: .35s; }
+.p-red     { --from: translate3d(42%, 18%, 0) rotate(14deg);  animation-delay: .55s; }
+.p-outline { --from: scale(1.07); animation-duration: .9s; animation-delay: 1s; }
+@keyframes assemble { from { opacity: 0; transform: var(--from); } to { opacity: 1; transform: none; } }
+@keyframes float    { from { transform: translateY(-7px); } to { transform: translateY(9px); } }
+
+/* Line-by-line headline rise. */
+.rise > span { animation: rise 1.1s var(--ease-expo) both; }
+.headline .line:nth-child(1) > span { animation-delay: .25s; }
+.headline .line:nth-child(2) > span { animation-delay: .4s; }
+@keyframes rise { from { transform: translateY(105%); } to { transform: none; } }
+.fade-up { animation: fadeUp 1s var(--ease-expo) both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+.hero .scroll-cue {
+  position: absolute; left: 50%; bottom: 22px; z-index: 1; transform: translateX(-50%);
+  display: none; align-items: center; gap: 10px;
+  color: var(--on-ink-muted); text-decoration: none;
+}
+.hero .scroll-cue::before { content: none; }
+.scroll-cue i { display: block; width: 1.5px; height: 34px; background: currentColor; transform-origin: top; animation: cue 2.2s var(--ease-expo) infinite; }
+@keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 50.01% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+@media (min-width: 960px) and (min-height: 760px) { .hero .scroll-cue { display: flex; } }
+
+/* ── Sections ─────────────────────────────────────────────────────────── */
+.paper { background: var(--paper); color: var(--on-paper); }
+.paper ::selection { background: var(--ink); color: var(--paper); }
+.sec { padding: clamp(84px, 11vw, 148px) 0; }
+
+.kicker { display: inline-flex; align-items: center; gap: 12px; }
+.kicker::before { content: ""; width: 28px; height: 1.5px; background: currentColor; }
+.paper .kicker { color: var(--green-deep); }
+
+.title {
+  margin-top: 18px;
+  font-size: clamp(34px, 5.4vw, 68px);
+  line-height: 1.04;
+  font-weight: 800;
+  letter-spacing: -.035em;
+  max-width: 16ch;
+}
+.intro { margin-top: 22px; max-width: 54ch; font-size: clamp(17px, 1.35vw, 18.5px); }
+.paper .intro { color: var(--on-paper-muted); }
+.ink-sec .intro { color: var(--on-ink-muted); }
+
+/* ── Team ─────────────────────────────────────────────────────────────── */
+/* Arif is first in the source, so phones and screen readers meet him first.
+   On wide screens the grid seats him in the middle column, raised, with
+   Araf and Omio a step lower on either side. */
+.team {
+  display: grid; gap: clamp(36px, 4vw, 44px);
+  grid-template-columns: 1fr;
+  margin-top: clamp(52px, 7vw, 88px);
+}
+@media (min-width: 720px) {
+  .team { grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: start; }
+  .person.p-arif { grid-column: 2; grid-row: 1; }
+  .person.p-araf { grid-column: 1; grid-row: 1; margin-top: 84px; }
+  .person.p-omio { grid-column: 3; grid-row: 1; margin-top: 84px; }
+}
+
+.person { --accent: var(--green); --accent-deep: var(--green-deep); }
+.person.mauve { --accent: var(--mauve); --accent-deep: var(--mauve-deep); }
+.person.red   { --accent: var(--red);   --accent-deep: var(--red-deep); }
+
+.portrait {
+  position: relative; overflow: clip;
+  aspect-ratio: 4 / 5;
+  border-radius: 22px;
+  background: var(--paper-2);
+}
+.portrait img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transition: opacity .7s var(--ease-quart), transform 1.2s var(--ease-expo);
+}
+.portrait .color { opacity: 0; }
+/* Hairline frame: Arif's cream backdrop matches the page, so without it his
+   portrait loses its edge beside the other two. */
+.portrait::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit;
+  box-shadow: inset 0 0 0 1px oklch(0.213 0.028 162.3 / .14);
+  pointer-events: none;
+}
+.person:hover .portrait .color,
+.person:focus-within .portrait .color { opacity: 1; }
+.person:hover .portrait img { transform: scale(1.04); }
+
+/* Each portrait is revealed by a panel in its logo colour wiping away.
+   The middle (Arif) opens first, then both sides together: centre out. */
+.portrait::after {
+  content: ""; position: absolute; inset: 0; z-index: 2;
+  background: var(--accent);
+  transform-origin: top;
+  transition: transform 1.1s var(--ease-expo);
+}
+.person.in .portrait::after { transform: scaleY(0); }
+.person.p-araf.in .portrait::after,
+.person.p-omio.in .portrait::after { transition-delay: .16s; }
+
+.chip {
+  position: absolute; top: 16px; left: 16px; z-index: 3;
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--paper); color: var(--on-paper);
+  padding: 7px 13px 7px 9px; border-radius: 999px;
+}
+.chip::before { content: ""; width: 11px; height: 11px; border-radius: 3.5px; background: var(--accent); }
+
+.person h3 {
+  margin-top: 22px;
+  font-size: clamp(24px, 2.25vw, 30px);
+  font-weight: 800; line-height: 1.12; letter-spacing: -.03em;
+}
+.role { margin-top: 8px; font-family: var(--display); font-weight: 700; font-size: 16px; color: var(--accent-deep); line-height: 1.35; }
+.role small { display: block; font-size: 15px; font-weight: 600; opacity: .9; }
+.meta { margin-top: 4px; color: var(--on-paper-muted); font-size: 14.5px; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.links a {
+  display: inline-flex; align-items: center; gap: 7px;
+  min-height: 44px; padding: 0 14px;
+  border-radius: 999px; text-decoration: none; font-size: 13.5px; font-weight: 600;
+  box-shadow: inset 0 0 0 1.5px var(--paper-line);
+  transition: box-shadow .3s var(--ease-quart), background-color .3s var(--ease-quart);
+}
+.links a:hover { box-shadow: inset 0 0 0 1.5px var(--on-paper); background: oklch(0.97 0.02 92 / .35); }
+.links svg { width: 15px; height: 15px; flex: none; }
+
+.mentor {
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  margin-top: clamp(56px, 7vw, 96px);
+  padding-top: 32px; border-top: 1.5px solid var(--paper-line);
+}
+.mentor img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: 50% 24%; }
+.mentor p { color: var(--on-paper-muted); max-width: 70ch; }
+.mentor strong { color: var(--on-paper); font-weight: 650; }
+
+/* ── Hero to team: a sheet laid over the hero ─────────────────────────── */
+/* Instead of one slide cutting to the next, the team section rises over a
+   pinned hero like a sheet of paper. --p runs 0 to 1 as the sheet travels
+   from the bottom of the screen to the top: the hero recedes (drifts up,
+   scales back, dims) and the sheet's corners settle flat as it lands.
+   JS turns pinning on only when the hero fits one screen, so on a very short
+   phone nothing in the hero can be trapped under the sheet. */
+.stack { position: relative; }
+.sheet {
+  position: relative; z-index: 1;
+  min-height: 100svh;              /* always tall enough to cover the hero */
+  border-radius: 48px 48px 0 0;
+  box-shadow: 0 -26px 60px -14px oklch(0.12 0.022 162 / .6);
+}
+.stack.pin .hero { position: sticky; top: 0; z-index: 0; }
+.stack.pin .sheet {
+  border-radius: calc((1 - var(--p, 0)) * 56px) calc((1 - var(--p, 0)) * 56px) 0 0;
+}
+.stack.pin .hero-grid {
+  transform: translateY(calc(var(--p, 0) * -44px)) scale(calc(1 - var(--p, 0) * .07));
+  transform-origin: 50% 45%;
+}
+.stack.pin .hero::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: oklch(0.12 0.022 162);
+  opacity: calc(var(--p, 0) * .62);
+}
+@media (max-width: 599px) {
+  .sheet { border-radius: 30px 30px 0 0; }
+  .stack.pin .sheet { border-radius: calc((1 - var(--p, 0)) * 34px) calc((1 - var(--p, 0)) * 34px) 0 0; }
+}
+
+/* ── Capability strip ─────────────────────────────────────────────────── */
+/* Sits between the team and the product, as the doorway into what they
+   built. A step lighter than the ink below so it reads as its own band. */
+.ticker {
+  background: var(--ink-2); color: var(--on-ink);
+  overflow: clip; white-space: nowrap;
+  padding: 22px 0;
+  border-block: 1px solid oklch(0.683 0.202 146 / .22);
+}
+.ticker-track { display: inline-flex; animation: tick 46s linear infinite; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker span {
+  display: inline-flex; align-items: center; gap: 30px; padding-right: 30px;
+  font-family: var(--display); font-weight: 700; font-size: 17px; letter-spacing: -.01em;
+}
+/* Separator: a small square tilted into a diamond, in the logo green. */
+.ticker span::after {
+  content: ""; width: 7px; height: 7px; background: var(--green);
+  transform: rotate(45deg); border-radius: 1px;
+}
+@keyframes tick { to { transform: translateX(-50%); } }
+
+/* ── Product showcase ─────────────────────────────────────────────────── */
+.ink-sec { position: relative; }
+.ink-sec .kicker { color: var(--green); }
+.show {
+  display: grid; grid-template-columns: 1fr; gap: 24px;
+  margin-top: clamp(40px, 6vw, 72px);
+}
+@media (min-width: 960px) { .show { grid-template-columns: 1fr 1fr; gap: 64px; } }
+
+.steps { list-style: none; margin: 0; padding: 0; }
+.step { padding: 40px 0; border-top: 1px solid var(--ink-line); }
+.step:last-child { border-bottom: 1px solid var(--ink-line); }
+@media (min-width: 960px) {
+  .step { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; padding: 56px 0; }
+}
+.num {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(52px, 6.4vw, 84px); line-height: 1;
+  font-weight: 800; letter-spacing: -.05em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink-line);
+  transition: -webkit-text-stroke-color .6s var(--ease-quart), color .6s var(--ease-quart);
+}
+.step.on .num { color: var(--green); -webkit-text-stroke-color: transparent; }
+.step h3 {
+  margin-top: 18px;
+  font-size: clamp(25px, 2.7vw, 36px); line-height: 1.12;
+  letter-spacing: -.03em;
+}
+.step p { margin-top: 14px; max-width: 44ch; color: var(--on-ink-muted); }
+.step .inline-phone { margin-top: 30px; }
+@media (min-width: 960px) { .step .inline-phone { display: none; } }
+
+.phone-col { display: none; }
+@media (min-width: 960px) {
+  .phone-col { display: block; position: relative; }
+  .phone-sticky { position: sticky; top: max(96px, calc(50vh - 356px)); display: grid; place-items: center; }
+  .phone-col .phone { width: min(320px, calc((100vh - 150px) * 390 / 844)); }
+}
+.phone {
+  position: relative;
+  width: min(320px, 76vw);
+  aspect-ratio: 390 / 844;
+  padding: 10px;
+  border-radius: 50px;
+  background: oklch(0.15 0.02 160);
+  box-shadow:
+    inset 0 0 0 1.5px oklch(0.97 0.02 92 / .1),
+    0 50px 100px -30px oklch(0.12 0.022 162 / .7),
+    0 0 0 9px oklch(0.683 0.202 146 / .08);
+}
+.phone::after {           /* dynamic island */
+  content: ""; position: absolute; z-index: 3; top: 21px; left: 50%;
+  width: 96px; height: 27px; border-radius: 99px; transform: translateX(-50%);
+  background: oklch(0.1 0.01 160);
+}
+/* Screenshots start at the app bar with no inset, so a real status band is
+   reserved above them; its colour is the app's own dark surface. */
+.screen {
+  position: relative; width: 100%; height: 100%; overflow: clip; border-radius: 40px;
+  background: #0F172A;
+}
+.screen img {
+  position: absolute; left: 0; right: 0; top: 44px; bottom: 0;
+  width: 100%; height: calc(100% - 44px); object-fit: cover; object-position: top center;
+  opacity: 0; transform: scale(1.04);
+  transition: opacity .7s var(--ease-quart), transform 1.1s var(--ease-expo);
+}
+.screen img.on { opacity: 1; transform: none; }
+.inline-phone .screen img { opacity: 1; transform: none; }
+
+/* ── Get it ───────────────────────────────────────────────────────────── */
+.get {
+  display: grid; gap: 18px; grid-template-columns: 1fr;
+  margin-top: clamp(44px, 6vw, 72px);
+}
+@media (min-width: 900px) { .get { grid-template-columns: 1.35fr 1fr; } }
+
+.panel { border-radius: 28px; padding: clamp(28px, 4vw, 44px); position: relative; overflow: clip; }
+.panel h3 { font-size: clamp(27px, 2.9vw, 38px); letter-spacing: -.035em; line-height: 1.08; }
+.panel p { margin-top: 14px; max-width: 40ch; }
+.panel .btn { margin-top: 26px; }
+
+.panel-web {
+  background: var(--ink); color: var(--on-ink);
+  display: grid; grid-template-columns: 1fr; gap: 28px;
+}
+.panel-web p { color: var(--on-ink-muted); }
+@media (min-width: 560px) { .panel-web { grid-template-columns: 1fr auto; align-items: center; } }
+
+/* The small phone. Its screen takes the screenshot at its natural height
+   rather than forcing a box onto it, so nothing is cropped; top and bottom
+   bands keep the app's corner icons clear of the rounded glass. */
+.mini-phone {
+  position: relative; justify-self: center;
+  width: 164px; padding: 7px;
+  border-radius: 34px;
+  background: oklch(0.15 0.02 160);
+  box-shadow:
+    inset 0 0 0 1px oklch(0.97 0.02 92 / .14),
+    0 30px 60px -24px oklch(0.12 0.022 162 / .8);
+  transform: rotate(5deg) translateY(6px);
+  transition: transform .9s var(--ease-expo);
+}
+.panel-web:hover .mini-phone { transform: rotate(1.5deg) translateY(0); }
+.mini-phone::after {
+  content: ""; position: absolute; z-index: 2; top: 15px; left: 50%;
+  width: 46px; height: 13px; border-radius: 99px; transform: translateX(-50%);
+  background: oklch(0.1 0.01 160);
+}
+.mini-screen {
+  overflow: clip; border-radius: 27px;
+  background: #ECFDF5;              /* the app's light surface, sampled */
+  padding: 26px 0 18px;
+}
+.mini-screen img { display: block; width: 100%; height: auto; }
+
+.panel-android { background: var(--paper-2); }
+.panel-android p { color: var(--on-paper-muted); }
+.panel-android .apk-meta { margin-top: 12px; font-size: 14px; }
+.install { margin: 26px 0 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 12px; }
+.install li { counter-increment: s; display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; font-size: 15.5px; }
+.install li::before {
+  content: counter(s);
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--paper); font-family: var(--display); font-weight: 800; font-size: 14px; color: var(--green-deep);
+}
+
+.soon {
+  grid-column: 1 / -1;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px;
+  padding: 22px 0 0; color: var(--on-paper-muted);
+}
+.soon .label { color: var(--on-paper); }
+.tag {
+  font-family: var(--text); font-weight: 600; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--red-deep); padding: 5px 11px; border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+/* ── Finale ───────────────────────────────────────────────────────────── */
+/* Kept in expanded Archivo on purpose: at this scale the wide letterforms
+   are a poster, which is the one place that voice earns its keep. */
+.finale { background: var(--green); color: var(--ink); text-align: center; overflow: clip; position: relative; }
+.finale .label { color: var(--ink); opacity: .82; }
+.finale-title {
+  margin-top: 20px;
+  font-family: "Archivo", var(--display);
+  font-size: clamp(48px, 13vw, 190px);
+  line-height: .86; font-stretch: 125%; font-weight: 900; letter-spacing: -.045em;
+}
+.finale p { margin: 26px auto 0; max-width: 46ch; font-size: clamp(17px, 1.45vw, 19px); }
+.finale .btn { margin-top: 34px; }
+
+/* ── Footer ───────────────────────────────────────────────────────────── */
+footer { padding: 56px 0 40px; color: var(--on-ink-muted); font-size: 15px; }
+.foot { display: grid; gap: 30px; grid-template-columns: 1fr; }
+@media (min-width: 820px) { .foot { grid-template-columns: 1.3fr 1fr; align-items: end; } }
+.foot .brand { color: var(--on-ink); }
+.foot-tag { margin-top: 10px; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 4px 26px; }
+@media (min-width: 820px) { .foot nav { justify-content: flex-end; } }
+.foot nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; transition: color .25s; }
+.foot nav a:hover { color: var(--on-ink); }
+.credit { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--ink-line); font-size: 14px; }
+
+/* ── Scroll reveal ────────────────────────────────────────────────────── */
+.reveal { opacity: 0; transform: translateY(34px); transition: opacity 1s var(--ease-quart), transform 1.2s var(--ease-expo); }
+.reveal.in { opacity: 1; transform: none; }
+.reveal[data-delay="1"] { transition-delay: .1s; }
+.reveal[data-delay="2"] { transition-delay: .2s; }
+.reveal[data-delay="3"] { transition-delay: .3s; }
+
+/* No JS: never leave content invisible. */
+.no-js .reveal { opacity: 1; transform: none; }
+.no-js .portrait::after { transform: scaleY(0); }
+
+/* ── Reduced motion: final states, no movement ────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  .tilt { transform: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  .portrait::after { transform: scaleY(0); }
+}
+</style>
+</head>
+<body class="no-js">
+<div class="grain" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="/" aria-label="LeadUnity home">
+      <img src="/logo-mark.png" alt="" width="24" height="28">
+      LeadUnity
+    </a>
+    <ul class="nav-links">
+      <li><a href="#team">Team</a></li>
+      <li><a href="#product">Product</a></li>
+      <li><a href="#get">Download</a></li>
+    </ul>
+    <a class="btn" href="/app/">
+      Open app
+      <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero and team share a container: the hero stays pinned only until
+       the team sheet has fully covered it, then both scroll on together. -->
+  <div class="stack" id="stack">
+
+  <!-- ═══ Hero ═══ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+
+      <div>
+        <h1 class="headline" id="hero-title">
+          <span class="line rise"><span>Leading Innovations.</span></span>
+          <span class="line rise"><span>Uniting Teams.</span></span>
+        </h1>
+        <p class="lede fade-up" style="animation-delay:.65s">
+          The portal for final-year thesis and project proposals. Form your
+          team, submit your proposal, get matched with a supervisor, and
+          follow every approval through to your defense.
+        </p>
+        <div class="hero-cta fade-up" style="animation-delay:.8s">
+          <a class="btn" href="/app/">
+            Open LeadUnity
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-line" href="#get">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Get the Android app
+          </a>
+        </div>
+      </div>
+
+      <div class="stage" id="stage" role="img" aria-label="The LeadUnity logo: a green, mauve and red letter U">
+        <div class="tilt" id="tilt">
+          <div class="float">
+            <img class="piece p-green"   src="/img/logo-green.webp"   alt="" width="771" height="900">
+            <img class="piece p-mauve"   src="/img/logo-mauve.webp"   alt="" width="771" height="900">
+            <img class="piece p-red"     src="/img/logo-red.webp"     alt="" width="771" height="900">
+            <img class="piece p-outline" src="/img/logo-outline.webp" alt="" width="771" height="900">
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <a class="scroll-cue label" href="#team"><i aria-hidden="true"></i>Meet the team</a>
+  </section>
+
+  <!-- ═══ Team ═══ -->
+  <section class="paper sec sheet" id="team" aria-labelledby="team-title">
+    <div class="wrap">
+      <p class="kicker label reveal">The team</p>
+      <h2 class="title reveal" id="team-title" data-delay="1">Three students, one&nbsp;goal.</h2>
+      <p class="intro reveal" data-delay="2">
+        Built by three members of the 61st Batch, Department of Computer
+        Science and Engineering, Leading University.
+      </p>
+
+      <div class="team">
+
+        <article class="person green p-arif" data-reveal>
+          <div class="portrait">
+            <span class="chip label">Team Lead</span>
+            <img class="tone" src="/img/arif-2-tone.webp" alt="Portrait of Arif Hasan" width="640" height="800" loading="lazy" decoding="async">
+            <img class="color" src="/img/arif-2.webp" alt="" width="640" height="800" loading="lazy" decoding="async">
+          </div>
+          <h3>Arif Hasan</h3>
+          <p class="role">Full-Stack Developer<small>(Frontend)</small></p>
+          <p class="meta">61st Batch · Dept. of CSE</p>
+          <div class="links">
+            <a href="https://www.facebook.com/arifhaxnn" rel="noopener" aria-label="Arif Hasan on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22z"/></svg>Facebook</a>
+            <a href="https://www.linkedin.com/in/arif-hasan-672249358" rel="noopener" aria-label="Arif Hasan on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>LinkedIn</a>
+            <a href="https://github.com/arifhaxn" rel="noopener" aria-label="Arif Hasan on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.7 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.3 11.3 0 0 1 6 0C17.4 4 18.4 4.3 18.4 4.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+          </div>
+        </article>
+
+        <article class="person mauve p-araf" data-reveal>
+          <div class="portrait">
+            <img class="tone" src="/img/araf-tone.webp" alt="Portrait of Shoumo Shahriar Araf" width="640" height="800" loading="lazy" decoding="async">
+            <img class="color" src="/img/araf.webp" alt="" width="640" height="800" loading="lazy" decoding="async">
+          </div>
+          <h3>Shoumo Shahriar Araf</h3>
+          <p class="role">Full-Stack Developer<small>(Backend)</small></p>
+          <p class="meta">61st Batch · Dept. of CSE</p>
+          <div class="links">
+            <a href="https://www.facebook.com/shahriar.araf.3" rel="noopener" aria-label="Shoumo Shahriar Araf on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22z"/></svg>Facebook</a>
+            <a href="https://www.linkedin.com/in/shoumo-shahriar-araf" rel="noopener" aria-label="Shoumo Shahriar Araf on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>LinkedIn</a>
+            <a href="https://github.com/shahriaraf" rel="noopener" aria-label="Shoumo Shahriar Araf on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.7 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.3 11.3 0 0 1 6 0C17.4 4 18.4 4.3 18.4 4.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+          </div>
+        </article>
+
+        <article class="person red p-omio" data-reveal>
+          <div class="portrait">
+            <img class="tone" src="/img/omio-tone.webp" alt="Portrait of Omio Mahim" width="640" height="800" loading="lazy" decoding="async">
+            <img class="color" src="/img/omio.webp" alt="" width="640" height="800" loading="lazy" decoding="async">
+          </div>
+          <h3>Omio Mahim</h3>
+          <p class="role">Frontend &amp; AI Integrator</p>
+          <p class="meta">61st Batch · Dept. of CSE</p>
+          <div class="links">
+            <a href="https://www.facebook.com/omio.mahim.044" rel="noopener" aria-label="Omio Mahim on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22z"/></svg>Facebook</a>
+            <a href="https://www.linkedin.com/in/omio-mahim-79a2302a8" rel="noopener" aria-label="Omio Mahim on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/></svg>LinkedIn</a>
+            <a href="https://github.com/Omio-Mahim" rel="noopener" aria-label="Omio Mahim on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.9 10.9c.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.7 2.7 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.3 11.3 0 0 1 6 0C17.4 4 18.4 4.3 18.4 4.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="mentor reveal">
+        <img src="/img/sir.webp" alt="Portrait of Md. Ebrahim Hossain" width="480" height="600" loading="lazy" decoding="async">
+        <p>
+          Supervised by <strong>Md. Ebrahim Hossain</strong>, Associate Professor,
+          Department of Computer Science and Engineering, Leading University.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  </div><!-- /stack -->
+
+  <!-- Capability strip: what the team built, leading into the product. -->
+  <div class="ticker" aria-label="Team formation, proposal submission, supervisor matching, approval tracking, defense scheduling, marking, push notifications">
+    <div class="ticker-track" aria-hidden="true">
+      <span>Team formation</span><span>Proposal submission</span><span>Supervisor matching</span><span>Approval tracking</span><span>Defense scheduling</span><span>Marking</span><span>Push notifications</span>
+      <span>Team formation</span><span>Proposal submission</span><span>Supervisor matching</span><span>Approval tracking</span><span>Defense scheduling</span><span>Marking</span><span>Push notifications</span>
+    </div>
+  </div>
+
+  <!-- ═══ Product ═══ -->
+  <section class="sec ink-sec" id="product" aria-labelledby="product-title">
+    <div class="wrap">
+      <p class="kicker label reveal">The product</p>
+      <h2 class="title reveal" id="product-title" data-delay="1">From team to&nbsp;defense.</h2>
+      <p class="intro reveal" data-delay="2">
+        Everything that used to live in email threads and spreadsheets, in one
+        app for students and supervisors.
+      </p>
+
+      <div class="show">
+        <ol class="steps">
+
+          <li class="step" data-screen="0">
+            <span class="num" aria-hidden="true">01</span>
+            <h3>Sign in your way</h3>
+            <p>Students sign in with their student ID. Supervisors use their department abbreviation, with a password change on first login.</p>
+            <div class="inline-phone"><div class="phone"><div class="screen"><img src="/img/screen-role-dark.webp" alt="The LeadUnity sign-in screen with Student and Supervisor options" width="780" height="1688" loading="lazy" decoding="async"></div></div></div>
+          </li>
+
+          <li class="step" data-screen="1">
+            <span class="num" aria-hidden="true">02</span>
+            <h3>Your proposal at a glance</h3>
+            <p>Course, supervisor, defense date and room on one card. Submit a proposal, request a team, or grab the official template from the same screen.</p>
+            <div class="inline-phone"><div class="phone"><div class="screen"><img src="/img/screen-dash-dark.webp" alt="Student dashboard showing course, supervisor, defense date and room" width="780" height="1688" loading="lazy" decoding="async"></div></div></div>
+          </li>
+
+          <li class="step" data-screen="2">
+            <span class="num" aria-hidden="true">03</span>
+            <h3>Never miss an update</h3>
+            <p>Approvals, defense schedules and deadlines arrive as push notifications, kept in a history you can clear whenever you like.</p>
+            <div class="inline-phone"><div class="phone"><div class="screen"><img src="/img/screen-notif-dark.webp" alt="Notifications screen listing an approval, a defense schedule and a deadline reminder" width="780" height="1688" loading="lazy" decoding="async"></div></div></div>
+          </li>
+
+          <li class="step" data-screen="3">
+            <span class="num" aria-hidden="true">04</span>
+            <h3>Built for supervisors too</h3>
+            <p>Follow every assigned team, mark your own students, and evaluate as a member of the defense board.</p>
+            <div class="inline-phone"><div class="phone"><div class="screen"><img src="/img/screen-sup-dark.webp" alt="Supervisor dashboard showing assigned progress and team lists" width="780" height="1688" loading="lazy" decoding="async"></div></div></div>
+          </li>
+
+        </ol>
+
+        <div class="phone-col" aria-hidden="true">
+          <div class="phone-sticky">
+            <div class="phone">
+              <div class="screen" id="screen">
+                <img class="on" src="/img/screen-role-dark.webp" alt="" width="780" height="1688" decoding="async">
+                <img src="/img/screen-dash-dark.webp" alt="" width="780" height="1688" loading="lazy" decoding="async">
+                <img src="/img/screen-notif-dark.webp" alt="" width="780" height="1688" loading="lazy" decoding="async">
+                <img src="/img/screen-sup-dark.webp" alt="" width="780" height="1688" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Get it ═══ -->
+  <section class="paper sec" id="get" aria-labelledby="get-title">
+    <div class="wrap">
+      <p class="kicker label reveal">Get LeadUnity</p>
+      <h2 class="title reveal" id="get-title" data-delay="1">Use it anywhere.</h2>
+
+      <div class="get">
+        <div class="panel panel-web reveal">
+          <div>
+            <p class="label" style="color:var(--green)">Recommended</p>
+            <h3 style="margin-top:14px">In your browser</h3>
+            <p>Nothing to install, and always the newest version. Works on any phone or computer.</p>
+            <a class="btn" href="/app/">
+              Open LeadUnity
+              <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+          <div class="mini-phone" aria-hidden="true">
+            <div class="mini-screen"><img src="/img/screen-dash-light.webp" alt="" width="780" height="1688" loading="lazy" decoding="async"></div>
+          </div>
+        </div>
+
+        <div class="panel panel-android reveal" data-delay="1">
+          <p class="label" style="color:var(--green-deep)">Android</p>
+          <h3 style="margin-top:14px">Install the app</h3>
+          <p>Push notifications and offline caching, on your home screen.</p>
+          <a class="btn btn-deep" href="https://github.com/arifhaxn/lead_unity/releases/latest/download/LeadUnity.apk" download rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Download APK
+          </a>
+          <p class="apk-meta">37 MB · Android 7.0 or newer</p>
+          <ol class="install">
+            <li>Open LeadUnity.apk once it finishes downloading.</li>
+            <li>Allow installs from this source when Android asks.</li>
+            <li>Tap Install. If Play Protect warns you, choose Install anyway.</li>
+          </ol>
+        </div>
+
+        <div class="soon reveal">
+          <span class="label">Windows</span>
+          <span class="tag">Coming soon</span>
+          <span>A desktop build is on the way. Until then, the web version runs well on any computer.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Finale ═══ -->
+  <section class="finale sec" aria-labelledby="finale-title">
+    <div class="wrap">
+      <p class="label reveal">Ready when you are</p>
+      <h2 class="finale-title reveal" id="finale-title" data-delay="1">Uniting<br>Teams.</h2>
+      <p class="reveal" data-delay="2">Sign in with your student ID or supervisor abbreviation and pick up where your team left off.</p>
+      <a class="btn btn-ink reveal" data-delay="3" href="/app/">
+        Open LeadUnity
+        <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="/"><img src="/logo-mark.png" alt="" width="24" height="28">LeadUnity</a>
+        <p class="foot-tag">Leading Innovations. Uniting Teams.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="/app/">Open app</a>
+        <a href="#team">Team</a>
+        <a href="#get">Download</a>
+        <a href="https://github.com/arifhaxn/lead_unity" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+    <p class="credit">Built by Arif Hasan, Shoumo Shahriar Araf and Omio Mahim. Leading University, Department of CSE.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.body.classList.remove('no-js');
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Header turns solid once you leave the hero. */
+  var top = document.getElementById('top');
+  var onScroll = function () { top.classList.toggle('solid', scrollY > 40); };
+  onScroll();
+  addEventListener('scroll', onScroll, { passive: true });
+
+  /* Hero to team sheet. --p is how far the sheet has risen: 0 when its top
+     edge is at the bottom of the screen, 1 when it reaches the top. */
+  var stack = document.getElementById('stack');
+  var sheet = document.getElementById('team');
+  var heroSec = stack.querySelector('.hero');
+  var progress = 0, sheetTick = false;
+  function setPin() {
+    stack.classList.toggle('pin', !reduce && heroSec.offsetHeight <= innerHeight + 2);
+  }
+  function updateSheet() {
+    sheetTick = false;
+    progress = Math.min(1, Math.max(0, 1 - sheet.getBoundingClientRect().top / innerHeight));
+    stack.style.setProperty('--p', progress.toFixed(4));
+  }
+  setPin(); updateSheet();
+  addEventListener('resize', function () { setPin(); updateSheet(); }, { passive: true });
+  addEventListener('scroll', function () {
+    if (!sheetTick) { sheetTick = true; requestAnimationFrame(updateSheet); }
+  }, { passive: true });
+
+  /* Scroll reveals, plus the colour-panel wipe on each portrait. */
+  var targets = document.querySelectorAll('.reveal, [data-reveal]');
+  if (reduce || !('IntersectionObserver' in window)) {
+    targets.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+    targets.forEach(function (el) { io.observe(el); });
+  }
+
+  /* Product showcase: the step crossing the middle of the viewport picks
+     which real app screen the sticky phone shows. */
+  var steps = document.querySelectorAll('.step');
+  var shots = document.querySelectorAll('#screen img');
+  var current = 0;
+
+  /* Swap only once the target image is decoded, so a still-loading screen
+     can never leave the phone blank. */
+  function showScreen(i) {
+    if (i === current) return;
+    current = i;
+    var img = shots[i];
+    var go = function () {
+      if (current !== i) return;            // a later step won the race
+      shots.forEach(function (s, n) { s.classList.toggle('on', n === i); });
+    };
+    if (img.complete && img.naturalWidth) go();
+    else if (img.decode) img.decode().then(go, go);
+    else img.addEventListener('load', go, { once: true });
+  }
+
+  if ('IntersectionObserver' in window) {
+    /* Fetch every screen well before the showcase arrives. They live in a
+       column hidden on phones, so they stay lazy there and phones never pay
+       for them; this flips them to eager only where they are shown. */
+    var product = document.getElementById('product');
+    var pre = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      shots.forEach(function (img) { img.loading = 'eager'; });
+      pre.disconnect();
+    }, { rootMargin: '900px 0px' });
+    if (getComputedStyle(document.querySelector('.phone-col')).display !== 'none') pre.observe(product);
+
+    var so = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        steps.forEach(function (s) { s.classList.toggle('on', s === e.target); });
+        showScreen(+e.target.dataset.screen);
+      });
+    }, { rootMargin: '-48% 0px -48% 0px' });
+    steps.forEach(function (s) { so.observe(s); });
+  }
+
+  /* Logo tilt. The pieces assemble first and are never moved apart again;
+     after that the whole logo tilts toward the pointer as one solid object.
+     Pointer input is ignored until assembly finishes, so where the mouse
+     happens to be at load can't affect how the pieces land. */
+  var stage = document.getElementById('stage');
+  var tilt = document.getElementById('tilt');
+  if (!reduce && stage && matchMedia('(pointer: fine)').matches) {
+    var hero = stage.closest('.hero');
+    var ready = false;
+    var tx = 0, ty = 0;          // target, -1..1
+    var cx = 0, cy = 0;          // current, eased toward target
+    var running = false;
+
+    function frame() {
+      cx += (tx - cx) * 0.08;
+      cy += (ty - cy) * 0.08;
+      tilt.style.transform =
+        'rotateX(' + (-cy * 9).toFixed(3) + 'deg) ' +
+        'rotateY(' + (cx * 12).toFixed(3) + 'deg) ' +
+        'translate3d(' + (cx * 10).toFixed(2) + 'px,' + (cy * 8).toFixed(2) + 'px,0)';
+      if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) {
+        requestAnimationFrame(frame);
+      } else {
+        running = false;
+      }
+    }
+    function kick() { if (ready && !running) { running = true; requestAnimationFrame(frame); } }
+
+    /* Assembly ends when the outline (the last piece) finishes sealing. */
+    var outline = stage.querySelector('.p-outline');
+    var arm = function () { ready = true; kick(); };
+    outline.addEventListener('animationend', arm, { once: true });
+    setTimeout(arm, 2400);       // safety net if the event never fires
+
+    /* Listen on the window, not the hero: the fixed header sits on top of the
+       hero and would otherwise swallow every movement across the top strip. */
+    var heroVisible = true;
+    new IntersectionObserver(function (entries) {
+      heroVisible = entries[0].isIntersecting;
+      if (!heroVisible) { tx = 0; ty = 0; kick(); }
+    }).observe(hero);
+
+    addEventListener('pointermove', function (ev) {
+      if (!heroVisible || progress > 0.95 || ev.pointerType !== 'mouse') return;
+      var r = stage.getBoundingClientRect();
+      var mx = r.left + r.width / 2, my = r.top + r.height / 2;
+      /* Distance from the logo's own centre, normalised and clamped, so the
+         logo leans toward the pointer wherever it is on screen. */
+      tx = Math.max(-1, Math.min(1, (ev.clientX - mx) / (innerWidth * 0.45)));
+      ty = Math.max(-1, Math.min(1, (ev.clientY - my) / (innerHeight * 0.45)));
+      kick();
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', function () { tx = 0; ty = 0; kick(); });
+  }
+})();
+</script>
+</body>
+</html>
